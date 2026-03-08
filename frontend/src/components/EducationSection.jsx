@@ -1,6 +1,6 @@
 import React from 'react';
-import { GraduationCap, MapPin, Calendar, BookOpen, Award } from 'lucide-react';
-import { education, skills } from '../data/mock';
+import { GraduationCap, MapPin, Calendar, BookOpen, Award, Star, Users } from 'lucide-react';
+import { education, skills, achievements } from '../data/mock';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 
@@ -17,7 +17,7 @@ const EducationSection = () => {
             Akademischer Hintergrund
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Solide akademische Grundlage in Medizintechnik und Naturwissenschaften
+            Solide akademische Grundlage in Medizintechnik und Medizinischer Physik
           </p>
         </div>
 
@@ -26,17 +26,24 @@ const EducationSection = () => {
           {education.map((edu) => (
             <Card
               key={edu.id}
-              className="bg-slate-900/50 border-slate-700/50 hover:border-cyan-500/30 transition-all duration-500 group hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/5"
+              className={`bg-slate-900/50 border-slate-700/50 hover:border-cyan-500/30 transition-all duration-500 group hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/5 ${edu.current ? 'ring-2 ring-cyan-500/30' : ''}`}
             >
               <CardContent className="p-6">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-500/20 transition-colors duration-300">
                     <GraduationCap className="w-6 h-6 text-cyan-400" />
                   </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-white mb-1 group-hover:text-cyan-400 transition-colors duration-300">
-                      {edu.degree}
-                    </h3>
+                  <div className="flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-xl font-semibold text-white mb-1 group-hover:text-cyan-400 transition-colors duration-300">
+                        {edu.degree}
+                      </h3>
+                      {edu.current && (
+                        <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30 text-xs">
+                          Aktuell
+                        </Badge>
+                      )}
+                    </div>
                     <p className="text-cyan-400">{edu.institution}</p>
                   </div>
                 </div>
@@ -71,7 +78,7 @@ const EducationSection = () => {
         </div>
 
         {/* Skills Section */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
           {/* Software Skills */}
           <Card className="bg-slate-900/50 border-slate-700/50">
             <CardContent className="p-6">
@@ -104,33 +111,49 @@ const EducationSection = () => {
                 {skills.languages.map((lang, idx) => (
                   <div key={idx} className="flex items-center justify-between">
                     <span className="text-slate-300">{lang.name}</span>
-                    <span className="text-sm text-cyan-400">{lang.level}</span>
+                    <Badge 
+                      variant="outline" 
+                      className={`text-xs ${lang.level === 'Muttersprache' ? 'border-cyan-400 text-cyan-400' : 'border-slate-600 text-slate-400'}`}
+                    >
+                      {lang.level}
+                    </Badge>
                   </div>
                 ))}
               </div>
             </CardContent>
           </Card>
+        </div>
 
-          {/* Certifications */}
-          <Card className="bg-slate-900/50 border-slate-700/50">
-            <CardContent className="p-6">
-              <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                <span className="w-2 h-2 bg-cyan-400 rounded-full" />
-                Zertifikate
-              </h4>
-              <ul className="space-y-2">
-                {skills.certifications.map((cert, idx) => (
-                  <li
-                    key={idx}
-                    className="text-slate-300 text-sm flex items-center gap-2"
-                  >
-                    <Award size={14} className="text-cyan-400" />
-                    {cert}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+        {/* Achievements Section */}
+        <div className="mt-16">
+          <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-3">
+            <Star className="w-5 h-5 text-cyan-400" />
+            Engagement & Exkursionen
+          </h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            {achievements.map((achievement) => (
+              <Card
+                key={achievement.id}
+                className="bg-slate-900/50 border-slate-700/50 hover:border-cyan-500/30 transition-all duration-300"
+              >
+                <CardContent className="p-5">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-cyan-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Users className="w-4 h-4 text-cyan-400" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium text-sm mb-1">
+                        {achievement.title}
+                      </h4>
+                      <p className="text-slate-400 text-xs leading-relaxed">
+                        {achievement.description}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     </section>
