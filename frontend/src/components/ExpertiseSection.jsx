@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileCheck, Cpu, Monitor, ArrowRight } from 'lucide-react';
+import { FileCheck, Cpu, Monitor, Users, ArrowRight } from 'lucide-react';
 import { expertise } from '../data/mock';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 
@@ -7,6 +7,7 @@ const iconMap = {
   FileCheck: FileCheck,
   Cpu: Cpu,
   Monitor: Monitor,
+  Users: Users,
 };
 
 const ExpertiseSection = () => {
