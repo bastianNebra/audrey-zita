@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Linkedin, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
 import { personalInfo } from '../data/mock';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
