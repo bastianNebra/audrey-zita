@@ -42,18 +42,12 @@ const ContactSection = () => {
       icon: Phone,
       label: 'Telefon',
       value: personalInfo.phone,
-      href: `tel:${personalInfo.phone}`,
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Profil ansehen',
-      href: `https://${personalInfo.linkedin}`,
+      href: `tel:${personalInfo.phone.replace(/\s/g, '')}`,
     },
     {
       icon: MapPin,
-      label: 'Standort',
-      value: personalInfo.location,
+      label: 'Adresse',
+      value: personalInfo.address,
       href: null,
     },
   ];
